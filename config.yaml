@@ -1,0 +1,38 @@
+# AI Agent Configuration
+
+agent:
+  name: "TaskExecutor"
+  workspace: "./workspace"
+  timeout: 30
+  max_retries: 3
+
+file_management:
+  enabled: true
+  max_file_size: 10485760  # 10MB
+  allowed_extensions:
+    - txt
+    - py
+    - json
+    - yaml
+    - md
+
+script_execution:
+  enabled: true
+  allowed_languages:
+    - python
+    - bash
+    - sh
+  timeout: 60
+
+command_execution:
+  enabled: true
+  timeout: 60
+  restricted_commands:
+    - "rm -rf /"
+    - "shutdown"
+    - "reboot"
+
+logging:
+  level: "INFO"
+  file: "agent.log"
+  console: true
